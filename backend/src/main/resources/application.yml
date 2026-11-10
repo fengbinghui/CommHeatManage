@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3308/comm_heat_db?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci&serverTimezone=Asia/Shanghai&allowLoadLocalInfile=true&allowLoadLocalInfileInPath=/}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: never
+      platform: mysql
+      schema-locations: classpath:db/full_database_setup.sql
+      continue-on-error: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  http:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+commheat:
+  jwt:
+    # 生产环境必须通过环境变量覆盖（>= 32 字节随机串）
+    secret: ${JWT_SECRET:dev-only-please-change-me-32-bytes-minimum-secret}
+    expiration: 3600 # seconds
+  file:
+    upload-path: ${UPLOAD_PATH:./uploads}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true

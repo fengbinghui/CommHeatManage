@@ -1,0 +1,186 @@
+/* 统计组件通用样式 */
+
+/* 统计组件容器 */
+.stats-component {
+  padding: 0;
+  background: var(--color-bg-card);
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 查询表单区域 */
+.query-form {
+  margin-bottom: 0;
+  padding: var(--spacing-md) var(--spacing-xl) 0 var(--spacing-xl);
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #fafbfc 0%, var(--color-bg-card) 100%);
+  border-bottom: 1px solid var(--color-border-extra-light);
+}
+
+.query-form :deep(.el-form-item) {
+  margin-bottom: var(--spacing-base);
+}
+
+.query-form :deep(.el-form-item__label) {
+  color: var(--color-text-regular);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.query-form :deep(.el-input) {
+  width: 200px;
+  height: 40px !important;
+}
+
+.query-form :deep(.el-input__wrapper) {
+  height: 40px !important;
+  padding: 4px 11px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: all var(--transition-base);
+}
+
+.query-form :deep(.el-input__wrapper:hover) {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.query-form :deep(.el-select) {
+  width: 200px;
+}
+
+.query-form :deep(.el-date-editor) {
+  width: 240px;
+}
+
+.query-form :deep(.el-button) {
+  height: 40px;
+  padding: 0 24px;
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-base);
+}
+
+.query-form :deep(.el-button--primary) {
+  box-shadow: 0 2px 6px rgba(90, 123, 161, 0.3);
+}
+
+.query-form :deep(.el-button--primary:hover) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(90, 123, 161, 0.4);
+}
+
+/* 图表容器 */
+.chart-container {
+  flex: 1;
+  width: 100%;
+  min-height: 500px;
+  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-xl) var(--spacing-xl);
+  position: relative;
+}
+
+/* 图表加载状态 */
+.chart-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-base);
+}
+
+.chart-loading-text {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* 图表空状态 */
+.chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 400px;
+  color: var(--color-text-placeholder);
+}
+
+.chart-empty-icon {
+  font-size: 64px;
+  margin-bottom: var(--spacing-base);
+  opacity: 0.5;
+}
+
+.chart-empty-text {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+}
+
+/* 统计卡片网格布局 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-base);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* 小型统计卡片 */
+.mini-stat-card {
+  background: linear-gradient(135deg, var(--color-bg-card) 0%, #fafbfc 100%);
+  border: 1px solid var(--color-border-extra-light);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-base);
+  transition: all var(--transition-base) var(--transition-timing);
+}
+
+.mini-stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.mini-stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: var(--font-weight-medium);
+}
+
+.mini-stat-value {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .query-form {
+    padding: var(--spacing-base);
+  }
+  
+  .chart-container {
+    padding: var(--spacing-base);
+    min-height: 400px;
+  }
+  
+  .query-form :deep(.el-form-item) {
+    width: 100%;
+  }
+  
+  .query-form :deep(.el-input),
+  .query-form :deep(.el-select),
+  .query-form :deep(.el-date-editor) {
+    width: 100%;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
